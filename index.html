@@ -35,7 +35,7 @@ svg{width:100%;height:auto;display:block}svg text{fill:var(--mut);font-size:10px
 #box{width:min(440px,100%);max-height:100%;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}#box label{display:block;margin-top:9px;color:var(--mut);font-size:12px}#box label>*{width:100%;margin-top:3px}
 .timer{font:600 46px Fraunces,serif;text-align:center;font-variant-numeric:tabular-nums}.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}
 #focus{position:fixed;inset:0;background:var(--bg);z-index:8;display:none;place-content:center;text-align:center;padding:20px}#focus.open{display:grid}#focus .timer{font-size:clamp(64px,18vw,150px)}
-.av{width:130px;height:130px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--lav));color:#0B1220;display:grid;place-items:center;font:600 52px Fraunces,serif;object-fit:cover;flex:none}
+.av{width:100%;max-width:240px;aspect-ratio:4/3;border-radius:14px;background:linear-gradient(135deg,var(--acc),var(--lav));color:#0B1220;display:grid;place-items:center;font:600 52px Fraunces,serif;object-fit:cover;flex:none}
 @media(max-width:1150px){.card{grid-column:span 6}.w8,.w12{grid-column:span 12}}
 @media(max-width:760px){#side{transform:translateX(-100%)}body.drawer #side{transform:none}#wrap,body.mini #wrap{margin-left:0;padding:12px}body.mini #side{width:220px}body.mini #side .t{display:inline}.card{grid-column:span 12}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -231,7 +231,7 @@ function settings(){const s=cfg();ask('Settings and profile',[SEL('theme','Theme
  {theme:chosen(),mins:25,target:3,cgpa:9,cstart:'08:30',cend:'16:30',...s,sat:s.sat?'Yes':'No',pic:'',starter:'No'},v=>{const{starter,pic,...o}=v;o.sat=o.sat==='Yes';if(pic)o.pic=pic;setCfg(o);if(starter==='Yes')seed()})}
 function seed(){['Improve my grades','Placement or internship prep','Learn a new skill','Stay healthy'].forEach((name,i)=>put('seed-g'+i,{type:'goal',name,progress:0,area:i<1?DIMS[0]:i<2?DIMS[1]:DIMS[3],at:i+1,...D['seed-g'+i]}));
  ['Study','Solve one problem','Read','Sleep well','Personal time'].forEach((name,i)=>put('seed-h'+i,{type:'habit',name,days:{},at:i+1,...D['seed-h'+i]}))}
-const shrink=file=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=320;const m=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,320,320);ok(c.toDataURL('image/jpeg',.8))};im.onerror=no;im.src=r.result};r.onerror=no;r.readAsDataURL(file)});
+const shrink=file=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=480;c.height=360;const m=Math.min(im.width,im.height*4/3),n=m*3/4;c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-n)/2,m,n,0,0,480,360);ok(c.toDataURL('image/jpeg',.8))};im.onerror=no;im.src=r.result};r.onerror=no;r.readAsDataURL(file)});
 /* spotify: kept outside #view so redraws do not restart the player */
 const spot=u=>{const m=String(u||'').match(/^https:\/\/open\.spotify\.com\/(?:intl-[a-z]+\/)?(playlist|album|track|artist|episode|show)\/([A-Za-z0-9]+)/);return m?m[1]+'/'+m[2]:''};
 let shown;
